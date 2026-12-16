@@ -10,17 +10,11 @@
 
 🔗 **Sibling project:** [ExOneDeliveryBot](https://github.com/Marq21/ExOneDeliveryBot) — the Telegram version of the same product.
 
-## Demo
-
-<!-- TODO: скриншот или GIF: фото с кодом → сообщение бота в рабочем чате.
-     Это самая важная часть README — рекрутер смотрит 30–60 секунд. -->
-
 ## Why
 
-Delivery teams collect marketplace pickup codes manually: couriers send photos,
-someone reads the code, retypes it, and forwards it to the right chat. It's slow
-and error-prone. This bot removes the human relay entirely — and it's a
-**commercial product used by real delivery teams every day**.
+Delivery teams manually collect codes for picking up orders from marketplaces: customers send photos to staff, who then relay them into work chats.
+This process is slow and prone to errors.
+This bot completely eliminates the need for human involvement — it is a **commercial product currently used on a daily basis by the delivery service at ExOne**.
 
 ## Features
 
@@ -36,7 +30,7 @@ and error-prone. This bot removes the human relay entirely — and it's a
 
 | Layer | Tech |
 |---|---|
-| Language | Python <!-- TODO: версия, например 3.12 --> |
+| Language | Python |
 | Messenger | MAX Bot API |
 | Image processing | OpenCV <!-- TODO: сверь по requirements.txt --> |
 | Storage | <!-- TODO: MySQL/SQLite — сверь --> |
@@ -50,44 +44,6 @@ photo → update (webhook via Caddy) → recognition pipeline → code validatio
       → photo cache check → chat routing → message to the team chat
 ```
 
-## Quick start (Docker)
-
-```bash
-git clone https://github.com/Marq21/ExOneDel_MAX_Bot.git
-cd ExOneDel_MAX_Bot
-cp .env.example .env   # fill in bot token, chat IDs, DB credentials
-docker compose up -d --build
-```
-
 Caddy terminates TLS and reverse-proxies MAX webhooks to the bot
 (see `Caddyfile` and `docker-compose.yml`).
 
-## Local development
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-# TODO: точная команда запуска, например: python -m src.main
-```
-
-## Configuration
-
-All variables are documented in [`.env.example`](.env.example):
-bot token, target chat IDs, database connection, schedule settings.
-<!-- TODO: сверь категории с реальным .env.example -->
-
-## Tests
-
-```bash
-pytest
-```
-
-## Project layout
-
-```
-src/            # handlers, recognition pipeline, routing, schedule
-tests/          # pytest suite
-static/images/  # example photos used in docs/tests
-Caddyfile       # TLS + webhook reverse proxy
-```
