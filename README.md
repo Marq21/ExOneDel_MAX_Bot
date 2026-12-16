@@ -33,7 +33,6 @@ This bot completely eliminates the need for human involvement — it is a **comm
 | Language | Python |
 | Messenger | MAX Bot API |
 | Image processing | OpenCV <!-- TODO: сверь по requirements.txt --> |
-| Storage | <!-- TODO: MySQL/SQLite — сверь --> |
 | Infra | Docker, Docker Compose, Caddy (auto-HTTPS reverse proxy) |
 | Tests | pytest |
 
