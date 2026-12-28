@@ -125,6 +125,11 @@ async def test_uses_cached_attachment_when_available():
 class TestGetScheduleMessage:
     """Сообщение о закрытом приёме кодов."""
 
+    @pytest.fixture(autouse=True)
+    def _no_blackout(self, monkeypatch):
+        """Изоляция от реального конфига и даты: окна отключения нет."""
+        monkeypatch.setattr(send_code, "get_blackout_message", lambda: None)
+
     def test_contains_title_and_schedule(self):
         """Сообщение содержит заголовок и расписание."""
         message = get_schedule_message()
