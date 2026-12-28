@@ -158,6 +158,8 @@ async def test_start_send_code_shows_blackout_message(monkeypatch):
     await sc_module.start_send_code(event, context)
 
     event.message.answer.assert_awaited_once()
-    assert event.message.answer.call_args.kwargs["text"] == "🎄 ПРАЗДНИК"
+    call = event.message.answer.call_args
+    text = call.kwargs.get("text") or (call.args[0] if call.args else "")
+    assert text == "🎄 ПРАЗДНИК"
     context.set_state.assert_not_called()
     context.update_data.assert_not_called()
