@@ -22,6 +22,7 @@ from src.utils.code_acceptance_schedule import (
     format_working_hours_message,
     is_session_allowed_to_proceed,
 )
+from src.utils.blackout import get_blackout_message
 
 
 logger = logging.getLogger(__name__)
@@ -33,11 +34,13 @@ SCHEDULE_CLOSED_TITLE = "🕗<b>К сожалению, приём кодов с�
 
 def get_schedule_message() -> str:
     """
-    Собирает сообщение о закрытом приёме кодов с актуальным расписанием.
-
-    Расписание читается из конфига при каждом вызове, поэтому изменения
-    в конфиге сразу попадают в сообщение (не «замораживаются» на импорте).
+    Сообщение о закрытом приёме кодов.
+    В праздничное окно — заготовленный текст из конфига,
+    в остальное время — обычное расписание (читается при каждом вызове).
     """
+    blackout_message = get_blackout_message()
+    if blackout_message is not None:
+        return blackout_message
     return f"{SCHEDULE_CLOSED_TITLE}\n{format_working_hours_message()}"
 
 

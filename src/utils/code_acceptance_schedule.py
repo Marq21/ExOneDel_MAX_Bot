@@ -4,6 +4,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from src.utils.config_loader import ConfigLoader
+from src.utils.blackout import is_blackout_active
 
 logger = logging.getLogger(__name__)
 
@@ -61,6 +62,13 @@ def is_session_allowed_to_proceed(
             return True
 
     now = datetime.now(MOSCOW_TZ)
+    # Праздничное/техническое окно перекрывает обычное расписание
+    if is_blackout_active(now):
+        logger.info(
+            "Blackout active: code acceptance disabled (user=%s, ts=%s)",
+            user_id, session_start_timestamp,
+        )
+        return False
     current_weekday = now.weekday()
     now_minutes = now.hour * 60 + now.minute
 
